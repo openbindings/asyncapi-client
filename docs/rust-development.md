@@ -72,7 +72,7 @@ npm run build
 npm test
 ```
 
-The package currently lives outside the legacy pnpm workspace to avoid resolving two implementations of the same eventual package name. Its source/asset build is explicit, and it is private/unpublished. The legacy checks remain during migration; retirement, downstream consumer migration and publication are separate tracked actions.
+Its source/asset build is explicit, and it is private/unpublished. Publication is a separate tracked action.
 
 ## Current boundary
 
