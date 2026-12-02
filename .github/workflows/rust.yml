@@ -68,3 +68,20 @@ jobs:
         working-directory: packages/client
       - run: npm run build:wasm && npm run build && npm test
         working-directory: packages/client
+
+  ci:
+    if: always()
+    needs: [native, typescript-preview]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every mandatory job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          results = json.loads(os.environ['RESULTS'])
+          if not results or any(result != 'success' for result in results):
+              raise SystemExit('Required job results: ' + repr(results))
+          PY

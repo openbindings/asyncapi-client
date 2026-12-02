@@ -36,7 +36,7 @@ See the [Rust development checkpoint](docs/rust-development.md), the
 Use Rust 1.99.0. The commands, the TypeScript preview build and the host
 qualification steps are in the [development checkpoint](docs/rust-development.md).
 CI (`.github/workflows/rust.yml`) runs formatting, tests and Clippy on Linux and
-macOS, plus the Wasm build and host fixtures.
+macOS, plus the Wasm build and host fixtures; its `ci` job is the required result.
 
 ## License
 
