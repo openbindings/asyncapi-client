@@ -2,7 +2,12 @@
 
 An unpublished Rust foundation for a standalone dynamic AsyncAPI client. The current slice is JSON/YAML source admission, native inspection, and pure binary/JSON/UTF-8 MQTT/WebSocket preparation, with a Rust-backed TypeScript facade. Protocol execution and complete facade journeys are under development. A reader accepting a version does not establish complete support for that edition.
 
-The engine has no OpenBindings, JavaScript, Tokio or network dependency. Downstream Rust consumers can compose it directly, including inside a Wasm build. Host drivers and the public TypeScript facade will be separate packages.
+Run the [inspection example](examples/inspect.rs) with a file path and,
+optionally, its source URI. The [repository walkthrough](../../README.md#inspect-a-channel)
+supplies a fixture. The inspector reports unresolved declarations separately
+from successfully described operations.
+
+The engine has no OpenBindings, JavaScript, Tokio or network dependency. Downstream Rust consumers can compose it directly, including inside a Wasm build. See the [native driver](../native/README.md) and [TypeScript facade](../../packages/client/README.md) for the separate host packages.
 
 The current reader families are AsyncAPI 2.6, 3.0 and 3.1, retaining declared patch strings. The maturity target also includes 2.0 through 2.5 after their semantics are qualified. Parse admission is not full document or payload validation.
 

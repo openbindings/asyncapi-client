@@ -1,24 +1,37 @@
-# OpenBindings AsyncAPI Client
+# OpenBindings AsyncAPI client
 
-A document-driven AsyncAPI 2.x/3.x client for invoking brownfield event APIs directly from their AsyncAPI documents.
+Explore an event API from its AsyncAPI description, then choose a send or
+receive operation. This standalone client reads the document at runtime.
+It needs neither generated source code nor an OpenBindings interface document.
 
-The client does not generate source code and does not require an OpenBindings Interface (OBI). Load a document, select an authored operation, then publish or subscribe. This client's contract deliberately follows the artifact and incorporated AsyncAPI/protocol-binding rules for server and address resolution, protocol bindings, message selection, content type, security placement, replies, and lifecycle behavior.
+## Inspect a channel
 
-Its public API is intentionally AsyncAPI-native; protocol abstraction belongs in an adapter above it.
+With Rust 1.99.0, run the [inspector](rust/client/examples/inspect.rs) from
+the repository root against a local [MQTT fixture](qualification/fixtures/documents/mqtt-3.yaml).
 
-> Status: Rust is the main line of development, with one engine exposing Rust
-> and TypeScript APIs. See [`rust/client`](rust/client/README.md), the
-> [`packages/client`](packages/client/README.md) facade, and the
-> [paused development checkpoint](docs/rust-development.md).
-> The current implementation includes native 2.6/3.0/3.1 JSON/YAML inspection,
-> binary/JSON/text MQTT 3.1.1 QoS 0/1/2 and WebSocket sessions, explicit native
-> TLS, selected authentication, and exact correlation-expression inspection.
-> Browser/Worker paths and direct Rust/Wasm composition are in development;
-> an intermittent Worker transport failure remains unresolved.
->
-> This is an unpublished development implementation. Source landing does not
-> establish complete version/protocol support, product maturity, or release
-> readiness.
+```sh
+cargo run --locked --manifest-path rust/Cargo.toml -p dynamic-asyncapi-client --example inspect -- qualification/fixtures/documents/mqtt-3.yaml
+```
+
+The example prints a JSON inventory. Compare the `emit` and `listen` operations
+on the same channel. Inspection opens no broker connection. The fixture's
+`__PORT__` marker is for the [transport tests](qualification/fixtures/README.md).
+
+## Development status
+
+Rust is the main line of development, with one engine exposing Rust
+and TypeScript APIs. See [`rust/client`](rust/client/README.md), the
+[`packages/client`](packages/client/README.md) facade, and the
+[paused development checkpoint](docs/rust-development.md).
+The current implementation includes native 2.6/3.0/3.1 JSON/YAML inspection,
+binary/JSON/text MQTT 3.1.1 QoS 0/1/2 and WebSocket sessions, explicit native
+TLS, selected authentication, and exact correlation-expression inspection.
+Browser/Worker paths and direct Rust/Wasm composition are in development;
+an intermittent Worker transport failure remains unresolved.
+
+This is an unpublished development implementation. Source landing does not
+establish complete version/protocol support, product maturity, or release
+readiness.
 
 ## Scope boundary
 
@@ -40,4 +53,4 @@ macOS, plus the Wasm build and host fixtures; its `ci` job is the required resul
 
 ## License
 
-Apache-2.0.
+[Apache-2.0](LICENSE).
